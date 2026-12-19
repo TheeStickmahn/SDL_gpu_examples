@@ -5,7 +5,7 @@ diagnostic(off, derivative_uniformity);
 // So, I've had to manually go in and patch these shaders so that they cooperate.
 // I hate this API 😭
 // -- TheStickmahn
-@group(0u) @binding(0u) var inImage : texture_storage_2d<rgba16float, read>;
+@group(0u) @binding(0u) var inImage : texture_storage_2d<rgba32float, read>;
 
 @group(1u) @binding(0u) var outImage : texture_storage_2d<rgba16float, read_write>;
 
