@@ -10,7 +10,7 @@
 int CommonInit(Context* context, SDL_WindowFlags windowFlags)
 {
 	context->Device = SDL_CreateGPUDevice(
-		SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_MSL,
+		SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_MSL | SDL_GPU_SHADERFORMAT_WGSL,
 		true,
 		NULL);
 
@@ -90,6 +90,10 @@ SDL_GPUShader* LoadShader(
 		SDL_snprintf(fullPath, sizeof(fullPath), "%sContent/Shaders/Compiled/DXIL/%s.dxil", BasePath, shaderFilename);
 		format = SDL_GPU_SHADERFORMAT_DXIL;
 		entrypoint = "main";
+	} else if (backendFormats & SDL_GPU_SHADERFORMAT_WGSL) {
+		SDL_snprintf(fullPath, sizeof(fullPath), "%sContent/Shaders/Compiled/WGSL/%s.wgsl", BasePath, shaderFilename);
+		format = SDL_GPU_SHADERFORMAT_WGSL;
+		entrypoint = "main"; 
 	} else {
 		SDL_Log("%s", "Unrecognized backend shader format!");
 		return NULL;
@@ -148,6 +152,10 @@ SDL_GPUComputePipeline* CreateComputePipelineFromShader(
 		SDL_snprintf(fullPath, sizeof(fullPath), "%sContent/Shaders/Compiled/DXIL/%s.dxil", BasePath, shaderFilename);
 		format = SDL_GPU_SHADERFORMAT_DXIL;
 		entrypoint = "main";
+	} else if (backendFormats & SDL_GPU_SHADERFORMAT_WGSL) {
+		SDL_snprintf(fullPath, sizeof(fullPath), "%sContent/Shaders/Compiled/WGSL/%s.wgsl", BasePath, shaderFilename);
+		format = SDL_GPU_SHADERFORMAT_WGSL;
+		entrypoint = "main"; 
 	} else {
 		SDL_Log("%s", "Unrecognized backend shader format!");
 		return NULL;
